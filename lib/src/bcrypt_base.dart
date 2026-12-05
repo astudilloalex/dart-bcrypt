@@ -44,7 +44,17 @@ class BCrypt {
   ///
   /// Returns true if the passwords match, false otherwise.
   static bool checkpw(String text, String hashed) {
-    return hashed.compareTo(hashpw(text, hashed)) == 0;
+    final computed = hashpw(text, hashed);
+    if (computed.length != hashed.length) {
+      return false;
+    }
+
+    // Compare every code unit without exiting on the first mismatch.
+    var difference = 0;
+    for (var i = 0; i < hashed.length; i++) {
+      difference |= hashed.codeUnitAt(i) ^ computed.codeUnitAt(i);
+    }
+    return difference == 0;
   }
 
   /// Decode a [data] encoded using bcrypt's base64 scheme to a byte array with
