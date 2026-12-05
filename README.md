@@ -26,7 +26,7 @@ Only add [bcrypt](https://pub.dev/packages/bcrypt) package to your pubspec.yaml.
 
 ```yaml
 dependencies:
-  bcrypt: ^1.2.0
+  bcrypt: ^1.2.1
 ```
 
 ## Usage

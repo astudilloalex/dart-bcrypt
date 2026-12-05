@@ -1,7 +1,7 @@
-## Unreleased
+## 1.2.1
 
-- Harden password verification by comparing hashes without an early exit on a mismatch.
-- Add password verification regression tests for supported prefixes and UTF-8 input.
+- `BCrypt.checkpw` now compares every code unit of equal-length hashes before returning a result. Existing bcrypt hashes remain compatible.
+- Add verification tests for the `$2a$`, `$2b$` and `$2y$` prefixes, empty passwords and UTF-8 passwords.
 
 ## 1.2.0
 
