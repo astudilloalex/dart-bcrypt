@@ -1,3 +1,8 @@
+## 1.2.2
+
+- Change the package license from `BSD-2-Clause-Views` to `BSD-2-Clause`.
+- Update the development dependencies to `lint: ^2.14.0` and `test: ^1.33.0`. Running the test suite from this repository now requires Dart 3.13 or later.
+
 ## 1.2.1
 
 - `BCrypt.checkpw` now compares every code unit of equal-length hashes before returning a result. Existing bcrypt hashes remain compatible.

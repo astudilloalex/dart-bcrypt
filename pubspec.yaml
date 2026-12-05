@@ -1,15 +1,11 @@
 name: bcrypt
 description: This package use jBCrypt modified code to work with Dart VM.
-version: 1.2.1
+version: 1.2.2
 repository: https://github.com/astudilloalex/dart-bcrypt
-# homepage: https://www.example.com
 
 environment:
   sdk: '>=3.7.0 <4.0.0'
-  
-# dependencies:
-#   path: ^1.8.0
 
 dev_dependencies:
-  lint: ^2.8.0
-  test: ^1.28.0
+  lint: ^2.14.0
+  test: ^1.33.0
