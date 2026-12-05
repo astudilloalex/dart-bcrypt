@@ -1,3 +1,8 @@
+## Unreleased
+
+- Harden password verification by comparing hashes without an early exit on a mismatch.
+- Add password verification regression tests for supported prefixes and UTF-8 input.
+
 ## 1.2.0
 
 - Bump package metadata/docs to `1.2.0` and add the lint style badge to the README.
