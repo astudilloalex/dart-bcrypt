@@ -13,6 +13,27 @@ void main() {
       expect(BCrypt.gensalt(prefix: '\$2y').startsWith('\$2y'), isTrue);
     });
 
+    test('checkpw accepts matching passwords and rejects mismatches', () {
+      for (final prefix in ['\$2a', '\$2b', '\$2y']) {
+        final salt = BCrypt.gensalt(prefix: prefix, logRounds: 4);
+        final hashed = BCrypt.hashpw('correct password', salt);
+
+        expect(BCrypt.checkpw('correct password', hashed), isTrue);
+        expect(BCrypt.checkpw('incorrect password', hashed), isFalse);
+      }
+    });
+
+    test('checkpw supports empty and UTF-8 passwords', () {
+      final salt = BCrypt.gensalt(logRounds: 4);
+
+      for (final password in ['', 'contraseña']) {
+        final hashed = BCrypt.hashpw(password, salt);
+
+        expect(BCrypt.checkpw(password, hashed), isTrue);
+        expect(BCrypt.checkpw('different password', hashed), isFalse);
+      }
+    });
+
     test(
       "`hashpw` shouldn't accept passwords with a length greater to 72 characters.",
       () {
